@@ -146,7 +146,7 @@ export async function initialSources(t: Thread): Promise<Source[]> {
 }
 export async function answer(t: Thread, input: Turn, signal: AbortSignal, emit: Emit) {
   const started = Date.now(),
-    model = process.env.GEMINI_CHAT_MODEL || 'gemini-3.8-flash';
+    model = process.env.GEMINI_CHAT_MODEL || 'gemini-3.5-flash-lite';
   const { question, language, parent } = input;
   const { history, ...meta } = context(t.rows, t.pins, parent);
   const userMsg = {

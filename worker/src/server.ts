@@ -41,7 +41,7 @@ fastify.get('/healthz', async () => {
     status: 'ok',
     service: 'zukai-worker',
     uptime: process.uptime(),
-    buildSha: process.env.BUILD_SHA || process.env.GIT_SHA || 'dev',
+    buildSha: process.env.BUILD_SHA || process.env.GIT_SHA || process.env.RENDER_GIT_COMMIT || 'dev',
     timestamp: new Date().toISOString(),
   };
 });
@@ -84,7 +84,7 @@ fastify.get('/readyz', async (_request, reply) => {
       database: 'connected',
       queue: 'accessible',
       diagnostics,
-      buildSha: process.env.BUILD_SHA || process.env.GIT_SHA || 'dev',
+      buildSha: process.env.BUILD_SHA || process.env.GIT_SHA || process.env.RENDER_GIT_COMMIT || 'dev',
       geminiConfigured: Boolean(config.GEMINI_API_KEY && config.GEMINI_API_KEY.length > 5),
     };
   } catch (err: unknown) {

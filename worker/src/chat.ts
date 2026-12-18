@@ -19,7 +19,7 @@ const schema = base.extend({
 const streams = new Map<string, AbortController>();
 
 export async function speech(text: string, lang: Lang, signal: AbortSignal) {
-  const model = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
+  const model = process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-lite-tts';
   const permit = reserve(model, Math.ceil(text.length * 2.5) + 128);
   try {
     const pcm = await currentKey.run(permit.key, () =>
